@@ -256,7 +256,7 @@ function sponsorConfirmEmail(contact, tier, amount, qty, payPref) {
       <li><strong>November 1st.</strong> Your reserved seats will be waiting, and you'll hear from us again the week after with photos and a proper thank-you.</li>
     </ol>
     <p style="margin:0 0 18px;">If anything about this doesn't look right, just reply &mdash; it comes straight to us.</p>
-    <p style="margin:0 0 18px;font-size:14px;color:#5C6B60;">One more thing, if you'd like: <a href="https://donate.stripe.com/28E00k71E5usaNs7uz5Vu00" style="color:#8A6330;">$20 gifts a signed copy</a> to another couple &mdash; handed to them on the night.</p>
+    <p style="margin:0 0 18px;font-size:14px;color:#5C6B60;">One more thing, if you'd like: <a href="${SITE_URL}/book/" style="color:#8A6330;">send a copy of the book</a> to a couple you love. It is $20 plus $8 flat shipping.</p>
     <p style="margin:0;">&mdash; Larry &amp; Ro</p>`);
 }
 function sponsorNotifyEmail(pretty) {
