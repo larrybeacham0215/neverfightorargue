@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0D2D1D">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<title>Get your free Companion Guide | Never Fight or Argue Again</title>
+<style>
+body{margin:0;background:#F8F4E9;color:#0D2D1D;font-family:Arial,Helvetica,sans-serif;font-size:18px}
+header{background:#0D2D1D;color:#F8F4E9;padding:16px 20px}
+header .brand{font-family:Georgia,serif;font-size:19px;text-decoration:none;color:#F8F4E9}
+main{max-width:520px;margin:0 auto;padding:28px 20px 60px}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:32px;line-height:1.2;margin:0 0 12px}
+p{line-height:1.6;margin:0 0 14px}
+.card{background:#fff;border:1px solid #e3dac4;border-radius:10px;padding:22px;margin:18px 0}
+label{display:block;font-size:16px;font-weight:bold;margin:16px 0 6px}
+input[type=text],input[type=email],select{width:100%;box-sizing:border-box;padding:14px;font-size:18px;border:1px solid #b9ae94;border-radius:6px;background:#fff;color:#0D2D1D}
+.chk{display:flex;gap:12px;align-items:flex-start;margin:20px 0 4px;font-size:17px;line-height:1.5;cursor:pointer;font-weight:normal}
+.chk input{width:24px;height:24px;margin:2px 0 0;flex:none;accent-color:#0D2D1D}
+button{display:block;width:100%;margin-top:22px;padding:16px 20px;font-size:18px;font-weight:bold;border:0;border-radius:6px;background:#0D2D1D;color:#F8F4E9;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.err{color:#a33;font-size:16px;min-height:1.2em;margin-top:10px}
+.eyebrow{color:#C39A5E;letter-spacing:.12em;text-transform:uppercase;font-size:13px;font-weight:bold;margin:0 0 8px}
+.note{font-size:16px;color:#445}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+a{color:#0D2D1D}
+[hidden]{display:none!important}
+</style></head><body>
+<header><a class="brand" href="/">Never Fight or Argue Again</a></header>
+<main>
+  <section id="v-load"><p class="eyebrow">Already have the book?</p><h1>One moment...</h1></section>
+  <section id="v-form" hidden>
+    <p class="eyebrow">Already have the book?</p>
+    <h1>Get your free Companion Guide</h1>
+    <p>Thank you for reading Never Fight or Argue Again. Tell us where to send your own private copy of the 12-week Companion Guide.</p>
+    <form class="card" id="f" autocomplete="on" novalidate>
+      <label for="name">Your first name (optional)</label>
+      <input id="name" type="text" maxlength="80" autocomplete="given-name">
+      <label for="email">Your email</label>
+      <input id="email" type="email" maxlength="254" autocomplete="email" required>
+      <label for="where">Where did you get your book? (optional)</label>
+      <select id="where">
+        <option value="">Choose one</option>
+        <option value="amazon">Amazon</option>
+        <option value="event">At an event</option>
+        <option value="website">From this website</option>
+        <option value="friend_church">From a friend or church</option>
+        <option value="other">Somewhere else</option>
+      </select>
+      <div id="order-row" hidden>
+        <label for="order" id="order-label">Amazon order number (optional)</label>
+        <input id="order" type="text" maxlength="19" inputmode="numeric" placeholder="112-1234567-1234567">
+      </div>
+      <label class="chk" id="optin-row" hidden><input id="optin" type="checkbox"> <span>Also send me the weekly reminder emails (one a week for 12 weeks).</span></label>
+      <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="err" id="err" aria-live="polite"></div>
+      <button type="submit" id="go">Email me my guide</button>
+    </form>
+  </section>
+  <section id="v-done" hidden>
+    <p class="eyebrow">Check your email</p>
+    <h1>Your guide is on its way</h1>
+    <p>If that email address can receive mail, your private link will be there in a few minutes. It comes from hello@neverfightorargue.com. If you don't see it, look in your spam or promotions folder.</p>
+  </section>
+  <section id="v-bad" hidden>
+    <p class="eyebrow">Companion Guide</p>
+    <h1>Sorry about that</h1>
+    <p id="bad-msg"></p>
+  </section>
+</main>
+<script>
+(function(){
+var API=(window.NFOA_API||'https://zojsascliwlqgxcrqqlo.supabase.co/functions/v1')+'/guide-share';
+var PATH='book';
+var code=PATH==='invite'?(new URLSearchParams(location.search).get('c')||'').trim().toLowerCase():'';
+var MSG={
+ unavailable:"This page isn't taking new requests right now. Please write hello@neverfightorargue.com and we'll send you a copy.",
+ busy:"We're getting a lot of requests today. Please try again tomorrow.",
+ slow_down:'Too many requests from this device. Please wait a few minutes and try again.',
+ offline:'We could not reach the server. Check your connection and try again.'
+};
+var loaded=Date.now();
+function show(id){['v-load','v-form','v-done','v-bad'].forEach(function(v){var e=document.getElementById(v);if(e)e.hidden=v!==id;});}
+function bad(k){document.getElementById('bad-msg').textContent=MSG[k]||MSG.unavailable;show('v-bad');}
+if(PATH==='invite'&&!/^[a-z0-9-]{10,40}$/.test(code)){bad('unavailable');return;}
+var q=PATH==='invite'?('?c='+encodeURIComponent(code)):'?path=book';
+fetch(API+q,{headers:{accept:'application/json'},cache:'no-store',referrerPolicy:'no-referrer'})
+ .then(function(r){return r.json();})
+ .then(function(d){
+   if(!d||!d.usable){bad(d&&d.result==='slow_down'?'slow_down':'unavailable');return;}
+   if(d.optin)document.getElementById('optin-row').hidden=false;
+   var on=document.getElementById('order-row');
+   if(on&&(d.order_no==='optional'||d.order_no==='required')){on.hidden=false;if(d.order_no==='required'){document.getElementById('order').required=true;document.getElementById('order-label').textContent='Amazon order number';}}
+   loaded=Date.now();show('v-form');
+ }).catch(function(){bad('offline');});
+
+document.getElementById('f').onsubmit=function(ev){
+  ev.preventDefault();
+  var er=document.getElementById('err'),btn=document.getElementById('go'),label=btn.textContent;
+  er.textContent='';
+  var email=document.getElementById('email').value.trim().toLowerCase();
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){er.textContent='Please enter a valid email address.';return;}
+  var body={path:PATH,email:email,name:document.getElementById('name').value.trim(),
+    wants_emails:!document.getElementById('optin-row').hidden&&document.getElementById('optin').checked,
+    hp:document.getElementById('website').value,ts:Date.now()-loaded};
+  if(PATH==='invite')body.code=code;
+  var w=document.getElementById('where');if(w)body.where_got_it=w.value;
+  var o=document.getElementById('order');if(o&&!document.getElementById('order-row').hidden&&o.value.trim()){
+    if(!/^\d{3}-\d{7}-\d{7}$/.test(o.value.trim())){er.textContent='That order number should look like 112-1234567-1234567.';return;}
+    body.order_no=o.value.trim();}
+  btn.disabled=true;btn.textContent='Sending...';
+  fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),referrerPolicy:'no-referrer'})
+   .then(function(r){return r.json();})
+   .then(function(d){
+     btn.disabled=false;btn.textContent=label;
+     if(d&&d.ok){show('v-done');window.scrollTo(0,0);return;}
+     if(d&&d.error==='invalid_email'){er.textContent='Please enter a valid email address.';return;}
+     if(d&&d.error==='invalid_order_no'){er.textContent='That order number should look like 112-1234567-1234567.';return;}
+     if(d&&MSG[d.result]){bad(d.result);return;}
+     er.textContent='Something went wrong. Please try again in a minute.';
+   })
+   .catch(function(){btn.disabled=false;btn.textContent=label;er.textContent=MSG.offline;});
+};
+})();
+</script></body></html>
